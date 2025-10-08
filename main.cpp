@@ -41,6 +41,7 @@ public:
     }
 
     bool check() override {
+        if (!Figure::check()) return false;
         int sum = _A + _B + _C;
         if (sides_count == 3 && sum == 180) 
             return true;
@@ -63,23 +64,24 @@ public:
 
 class Right_angled_triangle : public Triangle {
 public:
-    Right_angled_triangle(string n, int s, int a, int b, int c, int A, int B, int C)
-        : Triangle(n, s, a, b, c, A, B, C) {
+    Right_angled_triangle(int a, int b, int c, int A, int B)
+        : Triangle("Прямоугольный треугольник", 3, a, b, c, A, B, 90) {
     }
     bool check() override {
-        int sum = _A + _B + _C;
-        if (sides_count == 3 && sum == 180 && (_A == 90 || _B == 90 || _C == 90))
-            return true;
+        if (!Triangle::check()) return false;
+        if (_A == 90 || _B == 90 || _C == 90) return true;
         return false;
+           
     }
 };
 
 class Isosceles_triangle : public Triangle {
 public:
-    Isosceles_triangle(string n, int s, int a, int b, int c, int A, int B, int C)
-        : Triangle(n, s, a, b, c, A, B, C) {
+    Isosceles_triangle(int a, int b, int c, int A, int B, int C)
+        : Triangle("Равнобедренный треугольник", 3, a, b, c, A, B, C) {
     }
     bool check() override {
+        if (!Triangle::check()) return false;
         int sum = _A + _B + _C;
         if (sides_count == 3 && sum == 180 && 
             ((_A == _B && _a == _b) || (_B == _C && _b == _c) || (_C == _A && _c == _a)))
@@ -90,10 +92,11 @@ public:
 
 class Equilateral_triangle : public Triangle {
 public:
-    Equilateral_triangle(string n, int s, int a, int b, int c, int A, int B, int C)
-        : Triangle(n, s, a, b, c, A, B, C) {
+    Equilateral_triangle(int a)
+        : Triangle("Равносторонний треугольник", 3, a, a, a, 60, 60, 60) {
     }
     bool check() override {
+        if (!Triangle::check()) return false;
         int sum = _A + _B + _C;
         if (sides_count == 3 && sum == 180 && (_A == 60 && _B == 60 && _C == 60) && 
             (_a == _b && _b == _c && _c == _a))
@@ -112,6 +115,7 @@ public:
     }
 
     bool check() override {
+        if (!Figure::check()) return false;
         int sum = _A + _B + _C + _D;
         if (sides_count == 4 && sum == 360) 
             return true;
@@ -134,11 +138,12 @@ public:
 
 class Rectangles : public Quadrilateral {
 public:
-    Rectangles(string n, int s, int a, int b, int c, int d, int A, int B, int C, int D)
-        : Quadrilateral(n,s, a, b, c, d, A, B, C, D) {
+    Rectangles(int a, int b)
+        : Quadrilateral("Прямоугольник", 4, a, b, a, b, 90, 90, 90, 90) {
     }
 
     bool check() override {
+        if (!Quadrilateral::check()) return false;
         int sum = _A + _B + _C + _D;
         if (sides_count == 4 && sum == 360 &&
             ( _A == 90 && _B == 90 && _C == 90 && _D == 90) && (_a == _c && _b == _d))
@@ -150,11 +155,12 @@ public:
 
 class Square : public Quadrilateral {
 public:
-    Square(string n, int s, int a, int b, int c, int d, int A, int B, int C, int D)
-        : Quadrilateral(n, s, a, b, c, d, A, B, C, D) {
+    Square(int a)
+        : Quadrilateral("Квадрат", 4, a, a, a, a, 90, 90, 90, 90) {
     }
 
     bool check() override {
+        if (!Quadrilateral::check()) return false;
         int sum = _A + _B + _C + _D;
         if (sum == 360 && (_a == _b && _b == _c && _c == _d && _a == _d) && 
             (_A == 90 && _B == 90 && _C == 90 && _D == 90))
@@ -165,11 +171,12 @@ public:
 
 class Parallelogram : public Quadrilateral {
 public:
-    Parallelogram(string n, int s, int a, int b, int c, int d, int A, int B, int C, int D)
-        : Quadrilateral(n, s,  a, b, c, d, A, B, C, D) {
+    Parallelogram(int a, int b, int A, int B)
+        : Quadrilateral("Параллелограмм", 4, a, b, a, b, A, B, A, B) {
     }
 
     bool check() override {
+        if (!Quadrilateral::check()) return false;
         int sum = _A + _B + _C + _D;
         if (sides_count == 4 && sum == 360 && ((_a == _c && _A == _C && _b == _d && _B == _D)))
             return true;
@@ -179,11 +186,12 @@ public:
 
 class Rhombus : public Quadrilateral {
 public:
-    Rhombus(string n, int s,  int a, int b, int c, int d, int A, int B, int C, int D)
-        : Quadrilateral(n, s, a, b, c, d, A, B, C, D) {
+    Rhombus(int a, int A, int B)
+        : Quadrilateral("Ромб", 4, a, a, a, a, A, B, A, B) {
     }
 
     bool check() override {
+        if (!Quadrilateral::check()) return false;
         int sum = _A + _B + _C + _D;
         bool x = false;
         bool y = false;
@@ -210,16 +218,16 @@ int main() {
     SetConsoleOutputCP(1251);
 
     Figure figure("Фигура", 0);
-    Triangle triangle("Треугольник", 3, 10, 20, 30, 50, 60, 70);
-    Right_angled_triangle right_triangle("Прямоугольный треугольник",3, 10, 20, 30, 50, 60, 90);
-    Isosceles_triangle isosceles_triangle("Равнобедренный треугольник",3, 10, 20, 10, 50, 60, 50);
-    Equilateral_triangle equilateral_triangle("Равносторонний треугольник",3, 30, 30, 30, 60, 60, 60);
+    Triangle triangle("Треугольник",3, 10, 20, 30, 50, 60, 70);
+    Right_angled_triangle right_triangle(10, 20, 30, 50, 60);
+    Isosceles_triangle isosceles_triangle(10, 20, 10, 50, 60, 50);
+    Equilateral_triangle equilateral_triangle(30);
 
-    Quadrilateral quadrilateral("Четырёхугольник",4, 10, 20, 30, 40, 50, 60, 70, 80);
-    Rectangles rectangles("Прямоугольник",4, 10, 20, 10, 20, 90, 90, 90, 90);
-    Square square("Квадрат",4, 20, 20, 20, 20, 90, 90, 90, 90);
-    Parallelogram parallelogram("Параллелограмм",4, 20, 30, 20, 30, 30, 40, 30, 40);
-    Rhombus rhombus("Ромб", 4,30, 30, 30, 30, 30, 40, 30, 40);
+    Quadrilateral quadrilateral("Четырехугольник",4, 10, 20, 30, 40, 50, 60, 70, 80);
+    Rectangles rectangles(10, 20);
+    Square square(20);
+    Parallelogram parallelogram(20, 30, 30, 40);
+    Rhombus rhombus(30, 30, 40);
 
     Figure* figures[] = {
         &figure,
